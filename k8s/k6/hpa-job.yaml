@@ -1,0 +1,29 @@
+﻿apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hpa-load
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: k6
+          image: grafana/k6:latest
+          imagePullPolicy: IfNotPresent
+          command: ["k6", "run", "/scripts/hpa.js"]
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          volumeMounts:
+            - name: test-script
+              mountPath: /scripts
+              readOnly: true
+      volumes:
+        - name: test-script
+          configMap:
+            name: hpa-k6

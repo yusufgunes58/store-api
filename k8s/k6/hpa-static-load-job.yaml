@@ -1,0 +1,37 @@
+﻿apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hpa-static-load
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: k6
+          image: grafana/k6:latest
+          imagePullPolicy: IfNotPresent
+          command:
+            - k6
+            - run
+            - --summary-export=/results/summary.json
+            - /scripts/hpa-static-load.js
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
+          volumeMounts:
+            - name: test-script
+              mountPath: /scripts
+              readOnly: true
+            - name: test-results
+              mountPath: /results
+      volumes:
+        - name: test-script
+          configMap:
+            name: hpa-static-k6
+        - name: test-results
+          emptyDir: {}

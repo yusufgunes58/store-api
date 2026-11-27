@@ -1,0 +1,7 @@
+﻿Test: Rolling Update 3
+Transition: v1 -> v2
+Rollout duration: 45.0435776 seconds
+Replicas: 2
+maxUnavailable: 0
+maxSurge: 1
+Result: Successfully rolled out

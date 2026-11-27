@@ -1,0 +1,1 @@
+ersmerttDesktopstore-api grep --cached -n -I -i -E password\|secret\|token\|api\[_-\]\?key\|private\[_-\]\?key
